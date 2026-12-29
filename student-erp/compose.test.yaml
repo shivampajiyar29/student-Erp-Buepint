@@ -1,0 +1,7 @@
+services:
+  portal:
+    build:
+      target: checks
+  scanner:
+    volumes:
+      - ./tests/fixture.ndb:/var/lib/clamav/vidya.ndb:ro

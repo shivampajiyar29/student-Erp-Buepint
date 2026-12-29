@@ -1,6 +1,12 @@
 # student-Erp-Buepint
 
-Vidya School ERP demo
+## Vidya Student ERP • Phases 1–2
+
+[Full Phase 2 source](student-erp/) · [Setup instructions](student-erp/README.md) · [School workflows](student-erp/SCHOOL.md) · [Security limits](student-erp/SECURITY.md) · [Original ZIP](archives/Student-ERP-Phase-2%281%29.zip)
+
+The full-stack development project lives in `student-erp/`. Run its setup, Docker Compose and tests from that directory. It includes Next.js, NestJS, PostgreSQL migrations, Prisma, Redis and storage integration. Use fictional data only. The verification records inside the project came from the uploaded archive.
+
+## Standalone Vidya School ERP demo
 
 [Public interactive demo](https://vidya-school-erp-demo-7p5r.sg-studios-7351.chatgpt.site/)
 

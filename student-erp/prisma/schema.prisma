@@ -1,0 +1,272 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  OFFICE_ADMIN
+  TEACHER
+  ACCOUNTANT
+  STUDENT
+  PARENT
+}
+
+model Institution {
+  institution_id String @id @db.Uuid
+  name           String
+}
+
+model Account {
+  institution_id String    @db.Uuid
+  id             String    @default(uuid()) @db.Uuid
+  login          String
+  password       String?
+  role           Role
+  active         Boolean   @default(true)
+  version        Int       @default(1)
+  factor         String?
+  counter        BigInt    @default(-1)
+  handle         String    @default(uuid())
+  sessions       Session[]
+  grants         Grant[]
+  requests       Privacy[] @relation("owner")
+  cases          Privacy[] @relation("agent")
+
+  @@id([institution_id, id])
+  @@unique([institution_id, login])
+}
+
+model Grant {
+  institution_id String   @db.Uuid
+  digest         String
+  uid            String   @db.Uuid
+  kind           String
+  expires        DateTime
+  account        Account  @relation(fields: [institution_id, uid], references: [institution_id, id])
+
+  @@id([institution_id, digest])
+  @@unique([institution_id, uid])
+}
+
+model Session {
+  institution_id String   @db.Uuid
+  digest         String
+  uid            String   @db.Uuid
+  version        Int
+  mfa            Boolean
+  expires        DateTime
+  idle           DateTime
+  account        Account  @relation(fields: [institution_id, uid], references: [institution_id, id])
+
+  @@id([institution_id, digest])
+  @@index([institution_id, uid])
+}
+
+model Audit {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  at             DateTime @default(now())
+  actor          String
+  action         String
+  target         String?
+  result         String
+
+  @@id([institution_id, id])
+  @@index([institution_id, at])
+}
+
+model Privacy {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  uid            String   @db.Uuid
+  agent          String   @db.Uuid
+  kind           String
+  detail         String
+  state          String   @default("OPEN")
+  created        DateTime @default(now())
+  owner          Account  @relation("owner", fields: [institution_id, uid], references: [institution_id, id])
+  reviewer       Account  @relation("agent", fields: [institution_id, agent], references: [institution_id, id])
+
+  @@id([institution_id, id])
+  @@index([institution_id, uid])
+  @@index([institution_id, agent])
+}
+
+model SchoolYear {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  label          String
+  start          String
+  end            String
+  periods        Int
+  feeGate        Boolean
+  holidays       String
+  weekends       String
+  correctionDays Int
+
+  @@id([institution_id, id])
+  @@unique([institution_id, label])
+}
+
+model Section {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  year           String   @db.Uuid
+  grade          String
+  name           String
+  capacity       Int
+
+  @@id([institution_id, id])
+  @@unique([institution_id, year, grade, name])
+}
+
+model Subject {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  code           String
+  title          String
+
+  @@id([institution_id, id])
+  @@unique([institution_id, code])
+}
+
+model Assignment {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  teacher        String   @db.Uuid
+  section        String   @db.Uuid
+  subject        String?  @db.Uuid
+  start          String
+  end            String
+  revoked        Boolean
+
+  @@id([institution_id, id])
+}
+
+model Application {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  parent         String   @db.Uuid
+  year           String   @db.Uuid
+  status         String
+  version        Int
+  proof          String?
+  verifier       String?  @db.Uuid
+  profile        String?
+  granted        Boolean
+  section        String?  @db.Uuid
+  reason         String?
+
+  @@id([institution_id, id])
+}
+
+model Consent {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  application    String   @db.Uuid
+  parent         String   @db.Uuid
+  proof          String
+  purpose        String
+  notice         String
+  language       String
+  decision       String
+
+  @@id([institution_id, id])
+}
+
+model Evidence {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  application    String   @db.Uuid
+  uploader       String   @db.Uuid
+  objectKey      String
+  mime           String
+  size           Int
+  checksum       String
+
+  @@id([institution_id, id])
+  @@unique([institution_id, objectKey])
+}
+
+model Student {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  application    String   @db.Uuid
+  admission      String
+  account        String   @db.Uuid
+  profile        String
+  version        Int
+  held           Boolean
+
+  @@id([institution_id, id])
+  @@unique([institution_id, application])
+  @@unique([institution_id, admission])
+  @@unique([institution_id, account])
+}
+
+model Guardian {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  student        String   @db.Uuid
+  parent         String   @db.Uuid
+  verifier       String   @db.Uuid
+  proof          String
+  active         Boolean
+
+  @@id([institution_id, id])
+  @@unique([institution_id, student, parent])
+}
+
+model Placement {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  student        String   @db.Uuid
+  section        String   @db.Uuid
+  roll           String
+  start          String
+  end            String
+
+  @@id([institution_id, id])
+}
+
+model Attendance {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  placement      String   @db.Uuid
+  day            String
+  slot           Int
+  status         String
+  actor          String   @db.Uuid
+  version        Int
+
+  @@id([institution_id, id])
+  @@unique([institution_id, placement, day, slot])
+}
+
+model Correction {
+  institution_id String   @db.Uuid
+  id             String   @default(uuid()) @db.Uuid
+  created        DateTime @default(now())
+  attendance     String   @db.Uuid
+  actor          String   @db.Uuid
+  prior          String
+  revised        String
+  reason         String
+
+  @@id([institution_id, id])
+}

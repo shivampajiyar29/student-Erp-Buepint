@@ -1,0 +1,39 @@
+✓ Running next.config.js took 42ms
+HTTPS_READY
+✔ Argon2id random salts, wrong passwords and encrypted-field context (1543.573972ms)
+✔ restricted non-owner, all tenant tables enforce RLS, missing tenant denied (359.263067ms)
+✔ HTTPS security headers, CSRF, origin and tenant selector rejection (173.974362ms)
+✔ both schools independently activate staff, pre-MFA blocked, grant single use (937.265833ms)
+✔ cross-school admin cannot read or mutate account, stolen cookie cannot switch schools (98.695102ms)
+✔ invite five roles, every staff role requires TOTP, family cannot administer users (2273.986626ms)
+✔ privacy requests scoped to requester and assigned independent officer, stored encrypted (165.730747ms)
+✔ TOTP replay rejected, OTP attempts locked, invalid login locked (1486.146134ms)
+✔ role change revokes active session, stale version rejected and disabled account denied (330.380552ms)
+✔ operator recovery revokes session, requires fresh factor and prevents grant reuse (381.4039ms)
+✔ audit immutable, redacted, no cross-tenant writes, rollback clears context (32.559005ms)
+✔ logout invalidates copied session and idle timeout rejects active cookie (39.831828ms)
+✔ mobile Chromium 360px: password sign-in, Hindi switch, no horizontal overflow, sign out (2099.669505ms)
+✔ fresh staff password sign-in still requires authenticator, session rotation and expiry (360.259914ms)
+✔ denied same-role peer access and cross-school privacy case update (1005.958576ms)
+✔ Redis timeout denies authenticated access without returning any data (3290.910471ms)
+✔ a failing audit insert rolls back the preceding account mutation (13.270495ms)
+✔ parallel pooled tenant reads cannot mix or leak context after a rollback (72.231036ms)
+✔ deny unknown endpoints, role escalation, extra fields and raw secret exposure (135.35366ms)
+✔ office creates calendar, subjects, sections and revocable teaching duty (326.084122ms)
+✔ no child record before proof and consent, no wrong parent or tenant access (104.476815ms)
+✔ ClamAV stream, private encrypted S3 document round trip and file scope (306.651301ms)
+✔ return, resubmit, approve and allocate one unique seat and student login (221.119977ms)
+✔ student and parent isolation, teacher minimal projection, corrections and guardian revocation (195.452483ms)
+✔ period attendance prevents mixed batches, holidays, future records and wrong classes (146.941424ms)
+✔ audited attendance correction, stale writes, revocation and class history (118.839438ms)
+✔ withdrawal appends history and blocks attendance and evidence reads (88.932581ms)
+✔ daily mode accepts slot 1 only and zero student register is not writable (93.369481ms)
+✔ mobile office portal opens calendar, admission queue and attendance register (975.585577ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18770.238662
