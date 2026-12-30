@@ -12,30 +12,115 @@ Vidya Student ERP is a full-stack school management project with a separate brow
 
 ## Explore the ERP
 
-Select a card to see how it works, what happens in an edge case and where the code lives.
+Click a card to expand its details here. Click again to collapse it.
 
 ### Full-stack architecture
 
-<p align="center">
-<a href="docs/guide.md#component-1"><img src="docs/cards/0.svg" width="54%" alt="HTTPS server · Routing"></a><br>
-↓<br>
-<a href="docs/guide.md#component-2"><img src="docs/cards/1.svg" width="45%" alt="Next.js portal · Interface"></a> &nbsp; <a href="docs/guide.md#component-3"><img src="docs/cards/2.svg" width="45%" alt="NestJS API · Access control"></a><br>
-↓ &nbsp; Services used by the NestJS API &nbsp; ↓<br>
-<a href="docs/guide.md#component-4"><img src="docs/cards/3.svg" width="31%" alt="Redis · Sessions"></a> &nbsp; <a href="docs/guide.md#component-5"><img src="docs/cards/4.svg" width="31%" alt="PostgreSQL · School records"></a> &nbsp; <a href="docs/guide.md#component-6"><img src="docs/cards/5.svg" width="31%" alt="ClamAV → MinIO · Documents"></a>
-</p>
+<table>
+<tr><td align="center" valign="top" colspan="6">
+<details>
+<summary><picture><img src="docs/cards/0.svg" width="54%" alt="HTTPS server · Routing"></picture></summary>
+<p><strong>HTTPS server</strong> · Routing</p>
+<p>The school hostname identifies the institution. The shared server sends page requests to Next.js and API requests to NestJS.</p>
+<p>An unknown school hostname returns 403 before either handler runs.</p>
+<a href="student-erp/apps/api/main.ts">View main.ts</a>
+</details>
+</td></tr>
+<tr><td align="center" valign="top" colspan="3">
+<details>
+<summary><picture><img src="docs/cards/1.svg" width="87%" alt="Next.js portal · Interface"></picture></summary>
+<p><strong>Next.js portal</strong> · Interface</p>
+<p>The portal displays the school workspace. The browser loads the page and static assets from the same HTTPS server as the API.</p>
+<p>The standalone presentation in dist/ runs separately with sample data.</p>
+<a href="student-erp/apps/api/main.ts">View main.ts</a>
+</details>
+</td><td align="center" valign="top" colspan="3">
+<details>
+<summary><picture><img src="docs/cards/2.svg" width="87%" alt="NestJS API · Access control"></picture></summary>
+<p><strong>NestJS API</strong> · Access control</p>
+<p>The gateway checks the session and the requested operation. School services apply role and record permissions.</p>
+<p>A teacher can take attendance only for an assigned section.</p>
+<a href="student-erp/apps/api/controller.ts">View controller.ts</a>
+</details>
+</td></tr>
+<tr><td align="center" valign="top" colspan="2">
+<details>
+<summary><picture><img src="docs/cards/3.svg" width="87%" alt="Redis · Sessions"></picture></summary>
+<p><strong>Redis</strong> · Sessions</p>
+<p>Redis keeps encrypted session tickets and counters for request limits. The API checks these before allowing protected operations.</p>
+<p>Signing out invalidates the session. School records stay in PostgreSQL.</p>
+<a href="student-erp/apps/api/session.ts">View session.ts</a>
+</details>
+</td><td align="center" valign="top" colspan="2">
+<details>
+<summary><picture><img src="docs/cards/4.svg" width="87%" alt="PostgreSQL · School records"></picture></summary>
+<p><strong>PostgreSQL</strong> · School records</p>
+<p>Prisma sets the institution context inside a transaction. Row-level security separates records belonging to different schools.</p>
+<p>Audited changes and their audit events commit together.</p>
+<a href="student-erp/apps/api/core.ts">View core.ts</a>
+</details>
+</td><td align="center" valign="top" colspan="2">
+<details>
+<summary><picture><img src="docs/cards/5.svg" width="87%" alt="ClamAV → MinIO · Documents"></picture></summary>
+<p><strong>ClamAV → MinIO</strong> · Documents</p>
+<p>The API scans uploads in memory and validates file contents before storing encrypted documents in a private bucket.</p>
+<p>If scanning fails, the file is not stored.</p>
+<a href="student-erp/apps/api/files.ts">View files.ts</a>
+</details>
+</td></tr>
+</table>
 
 The standalone demo runs entirely in the browser. [View the full request path](docs/vidya-architecture.svg).
 
 ### From admission to attendance
 
-<p align="center">
-<a href="docs/guide.md#step-1"><img src="docs/cards/6.svg" width="96%" alt="Start application · Parent"></a><br>
-<a href="docs/guide.md#step-2"><img src="docs/cards/7.svg" width="96%" alt="Verify guardian · Office Admin"></a><br>
-<a href="docs/guide.md#step-3"><img src="docs/cards/8.svg" width="96%" alt="Consent and submit · Parent"></a><br>
-<a href="docs/guide.md#step-4"><img src="docs/cards/9.svg" width="96%" alt="Review application · Office Admin"></a><br>
-<a href="docs/guide.md#step-5"><img src="docs/cards/10.svg" width="96%" alt="Enrol student · Office Admin"></a><br>
-<a href="docs/guide.md#step-6"><img src="docs/cards/11.svg" width="96%" alt="Record attendance · Teacher"></a>
-</p>
+<details>
+<summary><picture><img src="docs/cards/6.svg" width="94%" alt="Start application · Parent"></picture></summary>
+<p><strong>Start application</strong> · Parent</p>
+<p>Choose the academic year to open a draft. Child details and documents come later.</p>
+<p>The office must verify guardian authority before the parent gives consent.</p>
+<a href="student-erp/apps/api/school.ts">View school.ts</a>
+</details>
+
+<details>
+<summary><picture><img src="docs/cards/7.svg" width="94%" alt="Verify guardian · Office Admin"></picture></summary>
+<p><strong>Verify guardian</strong> · Office Admin</p>
+<p>Check the adult’s identity and authority outside the ERP. Record a non-personal evidence reference.</p>
+<p>The ERP stores a keyed digest of the reference. A checkbox alone does not prove authority.</p>
+<a href="student-erp/apps/api/school.ts">View school.ts</a>
+</details>
+
+<details>
+<summary><picture><img src="docs/cards/8.svg" width="94%" alt="Consent and submit · Parent"></picture></summary>
+<p><strong>Consent and submit</strong> · Parent</p>
+<p>Review the notice and give consent before entering child details. Attach the required documents and submit for review.</p>
+<p>The application accepts up to eight PDF, JPEG or PNG files, each at most 5 MiB.</p>
+<a href="student-erp/apps/api/files.ts">View files.ts</a>
+</details>
+
+<details>
+<summary><picture><img src="docs/cards/9.svg" width="94%" alt="Review application · Office Admin"></picture></summary>
+<p><strong>Review application</strong> · Office Admin</p>
+<p>Review the submitted application and check available seats before approval.</p>
+<p>Return it for edits, reject it or approve it. Only approval leads to enrolment.</p>
+<a href="student-erp/apps/api/school.ts">View school.ts</a>
+</details>
+
+<details>
+<summary><picture><img src="docs/cards/10.svg" width="94%" alt="Enrol student · Office Admin"></picture></summary>
+<p><strong>Enrol student</strong> · Office Admin</p>
+<p>Link the approved application to a student account. Assign the admission number, section, roll and first attendance date.</p>
+<p>A fee-gated year blocks enrolment in this version. A demo receipt cannot clear it.</p>
+<a href="student-erp/apps/api/school.ts">View school.ts</a>
+</details>
+
+<details>
+<summary><picture><img src="docs/cards/11.svg" width="94%" alt="Record attendance · Teacher"></picture></summary>
+<p><strong>Record attendance</strong> · Teacher</p>
+<p>Select an assigned section, date and period. Mark every eligible student before saving the batch.</p>
+<p>Saving finalises the register. Office staff can correct it with a reason within the configured window.</p>
+<a href="student-erp/apps/api/school.ts">View school.ts</a>
+</details>
 
 [School workflow guide](student-erp/SCHOOL.md) · [Full workflow diagram](docs/vidya-workflow.svg)
 
