@@ -10,6 +10,16 @@ Vidya Student ERP is a full-stack school management project with a separate brow
 - [Original ZIP archive](archives/Student-ERP-Phase-2%281%29.zip)
 - [Public standalone demo](https://vidya-school-erp-demo-7p5r.sg-studios-7351.chatgpt.site/)
 
+## How the full-stack application works
+
+![One HTTPS server routes school requests to Next.js and NestJS. The API uses Redis, PostgreSQL and scanned private storage.](docs/vidya-architecture.svg)
+
+## From admission to attendance
+
+![A parent applies, the office verifies guardian authority, the parent consents and submits, and the office reviews the application. After enrolment, teachers record attendance.](docs/vidya-workflow.svg)
+
+Only approved applications can proceed to enrolment. If the school requires an admission fee, enrolment also requires server-side payment clearance. See the [school workflows](student-erp/SCHOOL.md) for seat limits and attendance corrections.
+
 ## What this project contains
 
 ### Full-stack ERP
@@ -78,7 +88,7 @@ The demo has no backend, real authentication or server-side database. Do not ent
 └── checks.cjs                # Standalone demo tests
 ```
 
-## How the full-stack application works
+## Request checks and tenant isolation
 
 The custom HTTPS server serves the Next.js frontend and NestJS API together.
 

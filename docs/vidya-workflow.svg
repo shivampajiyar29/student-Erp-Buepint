@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="626" viewBox="0 0 960 626" font-family="Arial, sans-serif"><title>From application to attendance</title><rect width="960" height="626" rx="22" fill="#0b1425"/>
+<text x="36" y="47" fill="white" font-size="27" font-weight="700" text-anchor="start">From application to attendance</text>
+<text x="920" y="45" fill="#5eead4" font-size="16" font-weight="700" text-anchor="end">VIDYA   /   ERP</text>
+<path d="M203 129v47" fill="none" stroke="#829ab9" stroke-width="2.5"/><path d="M197 167l6 7 6 -7" fill="none" stroke="#829ab9" stroke-width="2.5"/><circle cx="203" cy="110" r="19" fill="#93c5fd"/><rect x="246" y="74" width="678" height="72" rx="12" fill="#15253c"/><text x="162" y="116" fill="#93c5fd" font-size="18" font-weight="600" text-anchor="end">Parent</text>
+<text x="203" y="116" fill="#0b1425" font-size="17" font-weight="600" text-anchor="middle">1</text>
+<text x="268" y="105" fill="#93c5fd" font-size="20" font-weight="600" text-anchor="start">Start an application</text>
+<text x="268" y="130" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="start">Choose the academic year.</text>
+<path d="M203 215v47" fill="none" stroke="#829ab9" stroke-width="2.5"/><path d="M197 253l6 7 6 -7" fill="none" stroke="#829ab9" stroke-width="2.5"/><circle cx="203" cy="196" r="19" fill="#5eead4"/><rect x="246" y="160" width="678" height="72" rx="12" fill="#15253c"/><text x="162" y="202" fill="#5eead4" font-size="18" font-weight="600" text-anchor="end">Office Admin</text>
+<text x="203" y="202" fill="#0b1425" font-size="17" font-weight="600" text-anchor="middle">2</text>
+<text x="268" y="191" fill="#5eead4" font-size="20" font-weight="600" text-anchor="start">Verify guardian authority</text>
+<text x="268" y="216" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="start">Record evidence of the external check.</text>
+<path d="M203 301v47" fill="none" stroke="#829ab9" stroke-width="2.5"/><path d="M197 339l6 7 6 -7" fill="none" stroke="#829ab9" stroke-width="2.5"/><circle cx="203" cy="282" r="19" fill="#93c5fd"/><rect x="246" y="246" width="678" height="72" rx="12" fill="#15253c"/><text x="162" y="288" fill="#93c5fd" font-size="18" font-weight="600" text-anchor="end">Parent</text>
+<text x="203" y="288" fill="#0b1425" font-size="17" font-weight="600" text-anchor="middle">3</text>
+<text x="268" y="277" fill="#93c5fd" font-size="20" font-weight="600" text-anchor="start">Give consent and submit</text>
+<text x="268" y="302" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="start">Add student details and upload documents.</text>
+<path d="M203 387v47" fill="none" stroke="#829ab9" stroke-width="2.5"/><path d="M197 425l6 7 6 -7" fill="none" stroke="#829ab9" stroke-width="2.5"/><circle cx="203" cy="368" r="19" fill="#5eead4"/><rect x="246" y="332" width="678" height="72" rx="12" fill="#15253c"/><text x="162" y="374" fill="#5eead4" font-size="18" font-weight="600" text-anchor="end">Office Admin</text>
+<text x="203" y="374" fill="#0b1425" font-size="17" font-weight="600" text-anchor="middle">4</text>
+<text x="268" y="363" fill="#5eead4" font-size="20" font-weight="600" text-anchor="start">Review the application</text>
+<text x="268" y="388" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="start">Return for changes, reject or approve.</text>
+<text x="903" y="372" fill="#fdba74" font-size="15" font-weight="700" text-anchor="end">APPROVED ↓</text>
+<path d="M203 473v47" fill="none" stroke="#829ab9" stroke-width="2.5"/><path d="M197 511l6 7 6 -7" fill="none" stroke="#829ab9" stroke-width="2.5"/><circle cx="203" cy="454" r="19" fill="#5eead4"/><rect x="246" y="418" width="678" height="72" rx="12" fill="#15253c"/><text x="162" y="460" fill="#5eead4" font-size="18" font-weight="600" text-anchor="end">Office Admin</text>
+<text x="203" y="460" fill="#0b1425" font-size="17" font-weight="600" text-anchor="middle">5</text>
+<text x="268" y="449" fill="#5eead4" font-size="20" font-weight="600" text-anchor="start">Enrol the student</text>
+<text x="268" y="474" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="start">Assign the account, section, roll and start date.</text>
+<circle cx="203" cy="540" r="19" fill="#c4b5fd"/><rect x="246" y="504" width="678" height="72" rx="12" fill="#15253c"/><text x="162" y="546" fill="#c4b5fd" font-size="18" font-weight="600" text-anchor="end">Teacher</text>
+<text x="203" y="546" fill="#0b1425" font-size="17" font-weight="600" text-anchor="middle">6</text>
+<text x="268" y="535" fill="#c4b5fd" font-size="20" font-weight="600" text-anchor="start">Finalise attendance</text>
+<text x="268" y="560" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="start">Mark every eligible student for the period.</text>
+</svg>

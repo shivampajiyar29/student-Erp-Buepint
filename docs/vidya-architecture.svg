@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="552" viewBox="0 0 960 552" font-family="Arial, sans-serif"><title>How the school portal handles requests</title><rect width="960" height="552" rx="22" fill="#0b1425"/>
+<text x="36" y="47" fill="white" font-size="27" font-weight="700" text-anchor="start">How the school portal handles requests</text>
+<text x="920" y="45" fill="#5eead4" font-size="16" font-weight="700" text-anchor="end">VIDYA   /   ERP</text>
+<rect x="250" y="80" width="460" height="86" rx="14" fill="#15253c" stroke="#5eead4" stroke-width="1.4"/>
+<text x="480" y="114" fill="#5eead4" font-size="21" font-weight="600" text-anchor="middle">Shared HTTPS server</text>
+<text x="480" y="143" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="middle">School hostname selects the institution</text>
+<path d="M480 166V193 M224 221V193H646V221" fill="none" stroke="#829ab9" stroke-width="2.5"/><path d="M218 213l6 7 6 -7" fill="none" stroke="#829ab9" stroke-width="2.5"/><path d="M640 213l6 7 6 -7" fill="none" stroke="#829ab9" stroke-width="2.5"/><rect x="40" y="222" width="368" height="86" rx="14" fill="#15253c" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="224" y="256" fill="#93c5fd" font-size="21" font-weight="600" text-anchor="middle">Next.js portal</text>
+<text x="224" y="285" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="middle">Pages and static assets</text>
+<rect x="425" y="222" width="442" height="86" rx="14" fill="#15253c" stroke="#5eead4" stroke-width="1.4"/>
+<text x="646" y="256" fill="#5eead4" font-size="21" font-weight="600" text-anchor="middle">NestJS API</text>
+<text x="646" y="285" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="middle">Session, role and record checks</text>
+<path d="M646 308V345 M169 399V345H791V399 M480 345V399" fill="none" stroke="#829ab9" stroke-width="2.5"/><path d="M163 391l6 7 6 -7" fill="none" stroke="#829ab9" stroke-width="2.5"/><path d="M474 391l6 7 6 -7" fill="none" stroke="#829ab9" stroke-width="2.5"/><path d="M785 391l6 7 6 -7" fill="none" stroke="#829ab9" stroke-width="2.5"/><rect x="28" y="400" width="282" height="86" rx="14" fill="#15253c" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="169" y="434" fill="#93c5fd" font-size="21" font-weight="600" text-anchor="middle">Redis</text>
+<text x="169" y="463" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="middle">Sessions and rate limits</text>
+<rect x="339" y="400" width="282" height="86" rx="14" fill="#15253c" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="480" y="434" fill="#c4b5fd" font-size="21" font-weight="600" text-anchor="middle">Prisma + PostgreSQL</text>
+<text x="480" y="463" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="middle">School records and audits</text>
+<rect x="650" y="400" width="282" height="86" rx="14" fill="#15253c" stroke="#fdba74" stroke-width="1.4"/>
+<text x="791" y="434" fill="#fdba74" font-size="21" font-weight="600" text-anchor="middle">ClamAV → MinIO</text>
+<text x="791" y="463" fill="#e2e8f0" font-size="17" font-weight="400" text-anchor="middle">Scan before private storage</text>
+<text x="480" y="526" fill="#b8cbe2" font-size="17" font-weight="400" text-anchor="middle">The standalone demo runs entirely in the browser and uses none of these services.</text>
+</svg>
