@@ -10,15 +10,36 @@ Vidya Student ERP is a full-stack school management project with a separate brow
 - [Original ZIP archive](archives/Student-ERP-Phase-2%281%29.zip)
 - [Public standalone demo](https://vidya-school-erp-demo-7p5r.sg-studios-7351.chatgpt.site/)
 
-## How the full-stack application works
+## Explore the ERP
 
-![One HTTPS server routes school requests to Next.js and NestJS. The API uses Redis, PostgreSQL and scanned private storage.](docs/vidya-architecture.svg)
+**On GitHub**, select any component or step below to expand its details and source link.
 
-## From admission to attendance
+**For the visual explorer**, open [Vidya-Explorer.html](docs/Vidya-Explorer.html), choose **Download raw file**, and open the saved file in your browser. Select a diagram node or use the arrow keys to explore. No installation or school login is needed.
 
-![A parent applies, the office verifies guardian authority, the parent consents and submits, and the office reviews the application. After enrolment, teachers record attendance.](docs/vidya-workflow.svg)
+### Full-stack architecture
 
-Only approved applications can proceed to enrolment. If the school requires an admission fee, enrolment also requires server-side payment clearance. See the [school workflows](student-erp/SCHOOL.md) for seat limits and attendance corrections.
+<table>
+<tr><td colspan="6" valign="top" align="center"><details><summary><strong>HTTPS server</strong> · Routing</summary><p>The school hostname identifies the institution. The shared server sends page requests to Next.js and API requests to NestJS.</p><p>An unknown school hostname returns 403 before either handler runs.</p><a href="student-erp/apps/api/main.ts">View main.ts</a></details></td></tr>
+<tr><td colspan="6" align="center">↓</td></tr>
+<tr><td colspan="3" valign="top" align="center"><details><summary><strong>Next.js portal</strong> · Interface</summary><p>The portal displays the school workspace. The browser loads the page and static assets from the same HTTPS server as the API.</p><p>The standalone presentation in dist/ runs separately with sample data.</p><a href="student-erp/apps/api/main.ts">View main.ts</a></details></td><td colspan="3" valign="top" align="center"><details><summary><strong>NestJS API</strong> · Access control</summary><p>The gateway checks the session and the requested operation. School services apply role and record permissions.</p><p>A teacher can take attendance only for an assigned section.</p><a href="student-erp/apps/api/controller.ts">View controller.ts</a></details></td></tr>
+<tr><td colspan="6" align="center">↓ Services used by the NestJS API</td></tr>
+<tr><td colspan="2" valign="top" align="center"><details><summary><strong>Redis</strong> · Sessions</summary><p>Redis keeps encrypted session tickets and counters for request limits. The API checks these before allowing protected operations.</p><p>Signing out invalidates the session. School records stay in PostgreSQL.</p><a href="student-erp/apps/api/session.ts">View session.ts</a></details></td><td colspan="2" valign="top" align="center"><details><summary><strong>PostgreSQL</strong> · School records</summary><p>Prisma sets the institution context inside a transaction. Row-level security separates records belonging to different schools.</p><p>Audited changes and their audit events commit together.</p><a href="student-erp/apps/api/core.ts">View core.ts</a></details></td><td colspan="2" valign="top" align="center"><details><summary><strong>ClamAV → MinIO</strong> · Documents</summary><p>The API scans uploads in memory and validates file contents before storing encrypted documents in a private bucket.</p><p>If scanning fails, the file is not stored.</p><a href="student-erp/apps/api/files.ts">View files.ts</a></details></td></tr>
+</table>
+
+The standalone demo runs entirely in the browser. [View the static architecture diagram](docs/vidya-architecture.svg).
+
+### From admission to attendance
+
+<table>
+<tr><td><strong>01</strong></td><td colspan="5" valign="top" align="center"><details><summary><strong>Start application</strong> · Parent</summary><p>Choose the academic year to open a draft. Child details and documents come later.</p><p>The office must verify guardian authority before the parent gives consent.</p><a href="student-erp/apps/api/school.ts">View school.ts</a></details></td></tr>
+<tr><td><strong>02</strong></td><td colspan="5" valign="top" align="center"><details><summary><strong>Verify guardian</strong> · Office Admin</summary><p>Check the adult’s identity and authority outside the ERP. Record a non-personal evidence reference.</p><p>The ERP stores a keyed digest of the reference. A checkbox alone does not prove authority.</p><a href="student-erp/apps/api/school.ts">View school.ts</a></details></td></tr>
+<tr><td><strong>03</strong></td><td colspan="5" valign="top" align="center"><details><summary><strong>Consent and submit</strong> · Parent</summary><p>Review the notice and give consent before entering child details. Attach the required documents and submit for review.</p><p>The application accepts up to eight PDF, JPEG or PNG files, each at most 5 MiB.</p><a href="student-erp/apps/api/files.ts">View files.ts</a></details></td></tr>
+<tr><td><strong>04</strong></td><td colspan="5" valign="top" align="center"><details><summary><strong>Review application</strong> · Office Admin</summary><p>Review the submitted application and check available seats before approval.</p><p>Return it for edits, reject it or approve it. Only approval leads to enrolment.</p><a href="student-erp/apps/api/school.ts">View school.ts</a></details></td></tr>
+<tr><td><strong>05</strong></td><td colspan="5" valign="top" align="center"><details><summary><strong>Enrol student</strong> · Office Admin</summary><p>Link the approved application to a student account. Assign the admission number, section, roll and first attendance date.</p><p>A fee-gated year blocks enrolment in this version. A demo receipt cannot clear it.</p><a href="student-erp/apps/api/school.ts">View school.ts</a></details></td></tr>
+<tr><td><strong>06</strong></td><td colspan="5" valign="top" align="center"><details><summary><strong>Record attendance</strong> · Teacher</summary><p>Select an assigned section, date and period. Mark every eligible student before saving the batch.</p><p>Saving finalises the register. Office staff can correct it with a reason within the configured window.</p><a href="student-erp/apps/api/school.ts">View school.ts</a></details></td></tr>
+</table>
+
+[View the static workflow diagram](docs/vidya-workflow.svg) · [Read the school workflow guide](student-erp/SCHOOL.md)
 
 ## What this project contains
 
